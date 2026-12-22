@@ -5,26 +5,37 @@
 //  Created by user on 22.12.2026.
 //
 
-import Cocoa
+import AppKit
 
-@main
+@MainActor
 class AppDelegate: NSObject, NSApplicationDelegate {
 
-    
+    private var window: NSWindow!
 
+    func applicationDidFinishLaunching(
+        _ notification: Notification
+    ) {
+        print("Application launched")
+        window = NSWindow(
+            contentRect: NSRect(
+                x: 0, y: 0,
+                width: 1200, height: 800
+            ),
+            styleMask: [
+                .titled,
+                .closable,
+                .miniaturizable,
+                .resizable
+            ],
+            backing: .buffered,
+            defer: false
+        )
 
-    func applicationDidFinishLaunching(_ aNotification: Notification) {
-        // Insert code here to initialize your application
+        window.title = "context"
+        window.contentViewController = ViewController()
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        
+        NSApp.activate()
     }
-
-    func applicationWillTerminate(_ aNotification: Notification) {
-        // Insert code here to tear down your application
-    }
-
-    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
-        return true
-    }
-
-
 }
-

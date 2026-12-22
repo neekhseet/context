@@ -9,18 +9,17 @@ import Cocoa
 
 class ViewController: NSViewController {
 
+    override func loadView() {
+        view = NSView(
+            frame: NSRect(
+                x: 0, y: 0,
+                width: 1200, height: 800
+            )
+        )
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
     }
-
-    override var representedObject: Any? {
-        didSet {
-        // Update the view, if already loaded.
-        }
-    }
-
-
 }
 
