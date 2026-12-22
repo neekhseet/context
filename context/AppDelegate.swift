@@ -32,7 +32,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         )
 
         window.title = "context"
-        window.contentViewController = ViewController()
+        window.contentViewController = MainSplitViewController()
         window.center()
         window.makeKeyAndOrderFront(nil)
         
