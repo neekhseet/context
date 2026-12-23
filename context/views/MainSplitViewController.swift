@@ -60,7 +60,7 @@ class SidebarViewController: NSViewController
         }
         if let act = action {
             button.target = self
-            button.action = action
+            button.action = act
         }
         
         
