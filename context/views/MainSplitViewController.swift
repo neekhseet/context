@@ -38,8 +38,10 @@ class MainSplitViewController: NSSplitViewController {
 }
 
 
-class SidebarViewController: NSViewController {
-    @objc func buttonClicked(_ sender: NSButton) {
+class SidebarViewController: NSViewController
+{
+    @objc func buttonClicked(_ sender: NSButton)
+    {
         print("Нажали кнопку: \(sender.title)")
     }
     
@@ -81,30 +83,31 @@ class SidebarViewController: NSViewController {
         let historyButton = createSidebarButton(title: "History", image: "clock", action: #selector(buttonClicked(_:)))
         let archiveButton = createSidebarButton(title: "Archive", image:  "archivebox",  action: #selector(buttonClicked(_:)))
         
-        let workspaceStack = NSStackView(views: [workspaceLabel, buttonsStack])
-        workspaceStack.orientation = .vertical
-        workspaceStack.spacing = 16
-        workspaceStack.alignment = .leading
+        let buttonsStack = createSidebarStackView(with: [contextsButton, historyButton, archiveButton], spacing: 8)
+        let workspaceStack = createSidebarStackView(with: [workspaceLabel, buttonsStack], spacing: 16)
         workspaceStack.translatesAutoresizingMaskIntoConstraints = false
-        v.addSubview(workspaceStack)
+        
+        view.addSubview(workspaceStack)
         
         NSLayoutConstraint.activate([
-            workspaceStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 10),
-            workspaceStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20)
+            workspaceStack.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 10),
+            workspaceStack.topAnchor.constraint(equalTo: area.topAnchor, constant: 20)
         ])
     }
 
-    override func loadView() {
-        var v = NSView()
-        // note workspace section is here
+    override func loadView()
+    {
+        let v = NSView()
         let safe = v.safeAreaLayoutGuide
         createWorkspace(parent: v, safe: safe)
         self.view = v
     }
 }
 
-class ContentViewController: NSViewController {
-    override func loadView() {
+class ContentViewController: NSViewController
+{
+    override func loadView()
+    {
         let v = NSView()
         let label = NSTextField(labelWithString: "Content")
         label.translatesAutoresizingMaskIntoConstraints = false
