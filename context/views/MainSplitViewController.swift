@@ -43,7 +43,38 @@ class SidebarViewController: NSViewController {
         print("Нажали кнопку: \(sender.title)")
     }
     
-    func createWorkspace(v: inout NSView, safe: NSLayoutGuide)
+    private func createSidebarButton(title: String, image: String?, action: Selector?) -> NSButton
+    {
+        let button = NSButton()
+        button.title = title
+        
+        button.isBordered = false
+        button.wantsLayer = true
+        button.layer?.backgroundColor = NSColor.clear.cgColor
+        
+        if let img = image {
+            button.image = NSImage(systemSymbolName: img, accessibilityDescription: title)
+            button.imagePosition = .imageLeading
+        }
+        if let act = action {
+            button.target = self
+            button.action = action
+        }
+        
+        
+        return button
+    }
+    
+    private func createSidebarStackView(with views: [NSView], spacing: CGFloat) -> NSStackView
+    {
+        let stack = NSStackView(views: views)
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = spacing
+        return stack
+    }
+    
+    private func createWorkspace(parent view: NSView, safe area: NSLayoutGuide)
     {
         let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
         let contextsButton = NSButton(title: "Contexts", image: NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")!, target: self, action: #selector(buttonClicked(_:)))
