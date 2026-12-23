@@ -76,7 +76,7 @@ class SidebarViewController: NSViewController
         return stack
     }
     
-    private func createWorkspace(parent view: NSView, safe area: NSLayoutGuide)
+    private func createWorkspace() -> NSStackView
     {
         let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
         let contextsButton = createSidebarButton(title: "Contexts", image: "folder", action: #selector(buttonClicked(_:)))
@@ -85,17 +85,11 @@ class SidebarViewController: NSViewController
         
         let buttonsStack = createSidebarStackView(with: [contextsButton, historyButton, archiveButton], spacing: 8)
         let workspaceStack = createSidebarStackView(with: [workspaceLabel, buttonsStack], spacing: 16)
-        workspaceStack.translatesAutoresizingMaskIntoConstraints = false
         
-        view.addSubview(workspaceStack)
-        
-        NSLayoutConstraint.activate([
-            workspaceStack.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 10),
-            workspaceStack.topAnchor.constraint(equalTo: area.topAnchor, constant: 20)
-        ])
+        return workspaceStack
     }
     
-    private func createAreas(parent view: NSView, safe area: NSLayoutGuide)
+    private func createAreas() -> NSStackView
     {
         let areasLabel = NSTextField(labelWithString: "AREAS")
         
@@ -106,14 +100,7 @@ class SidebarViewController: NSViewController
         let buttonsStack = createSidebarStackView(with: [devButton, eduButton, persButton], spacing: 8)
         let areasStack = createSidebarStackView(with: [areasLabel, buttonsStack], spacing: 16)
         
-        areasStack.translatesAutoresizingMaskIntoConstraints = false
-        
-        view.addSubview(areasStack)
-        
-        NSLayoutConstraint.activate([
-            areasStack.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 10),
-            areasStack.topAnchor.constraint(equalTo: area.topAnchor, constant: 20)
-        ])
+        return areasStack
     }
 
     override func loadView()
@@ -121,7 +108,18 @@ class SidebarViewController: NSViewController
         let v = NSView()
         let safe = v.safeAreaLayoutGuide
 //        createWorkspace(parent: v, safe: safe)
-        createAreas(parent: v, safe: safe)
+//        createAreas(parent: v, safe: safe)
+        let sidebarStack = createSidebarStackView(with: [createWorkspace(), createAreas()], spacing: 24)
+        sidebarStack.translatesAutoresizingMaskIntoConstraints = false
+        
+        v.addSubview(sidebarStack)
+        
+        NSLayoutConstraint.activate([
+            sidebarStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20),
+            sidebarStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16)
+        ])
+        
+        
         self.view = v
     }
 }
