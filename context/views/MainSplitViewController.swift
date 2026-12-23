@@ -77,18 +77,9 @@ class SidebarViewController: NSViewController {
     private func createWorkspace(parent view: NSView, safe area: NSLayoutGuide)
     {
         let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
-        let contextsButton = NSButton(title: "Contexts", image: NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")!, target: self, action: #selector(buttonClicked(_:)))
-        contextsButton.layer?.backgroundColor = NSColor.clear.cgColor
-        contextsButton.isBordered = false
-        contextsButton.contentTintColor = .white
-        
-        let historyButton = NSButton(title: "History", image: NSImage(systemSymbolName: "clock", accessibilityDescription: "History")!, target: self, action: #selector(buttonClicked(_:)))
-        let archiveButton = NSButton(title: "Archive", image: NSImage(systemSymbolName: "archivebox", accessibilityDescription: "Archive")!, target: self, action: #selector(buttonClicked(_:)))
-        
-        let buttonsStack = NSStackView(views: [contextsButton, historyButton, archiveButton])
-        buttonsStack.orientation = .vertical
-        buttonsStack.alignment = .leading
-        buttonsStack.spacing = 8
+        let contextsButton = createSidebarButton(title: "Contexts", image: "folder", action: #selector(buttonClicked(_:)))
+        let historyButton = createSidebarButton(title: "History", image: "clock", action: #selector(buttonClicked(_:)))
+        let archiveButton = createSidebarButton(title: "Archive", image:  "archivebox",  action: #selector(buttonClicked(_:)))
         
         let workspaceStack = NSStackView(views: [workspaceLabel, buttonsStack])
         workspaceStack.orientation = .vertical
