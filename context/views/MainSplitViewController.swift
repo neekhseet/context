@@ -24,7 +24,7 @@ class MainSplitViewController: NSSplitViewController {
         )
 
         sidebarItem.minimumThickness = 200
-        sidebarItem.canCollapse = true
+        sidebarItem.canCollapse = false
         addSplitViewItem(sidebarItem)
 
         let contentItem = NSSplitViewItem(
