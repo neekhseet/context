@@ -69,8 +69,8 @@ class SidebarViewController: NSViewController {
         
         let safe = v.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 12),
-            stack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12)
+            workspaceStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 10),
+            workspaceStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20)
         ])
         self.view = v
     }
