@@ -5,13 +5,34 @@
 //  Created by user on 22.12.2026.
 //
 
-import Cocoa
+import AppKit
 
 class MainSplitViewController: NSSplitViewController {
+    
+    private let sidebarVC = SidebarViewController()
+    private let contentVC = ContentViewController()
 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do view setup here.
+
+        splitView.isVertical = true
+        splitView.dividerStyle = .thin
+
+        let sidebarItem = NSSplitViewItem(
+            sidebarWithViewController: sidebarVC
+        )
+
+        sidebarItem.minimumThickness = 200
+        sidebarItem.canCollapse = true
+        addSplitViewItem(sidebarItem)
+
+        let contentItem = NSSplitViewItem(
+            viewController: contentVC
+        )
+
+        contentItem.minimumThickness = 400
+        addSplitViewItem(contentItem)
     }
     
 }
