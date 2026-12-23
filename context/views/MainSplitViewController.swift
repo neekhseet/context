@@ -45,19 +45,27 @@ class SidebarViewController: NSViewController {
 
     override func loadView() {
         let v = NSView()
-        let label = NSTextField(labelWithString: "WORKSPACE")
+        // note workspace section is here
+        let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
+        let contextsButton = NSButton(title: "Contexts", image: NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")!, target: self, action: #selector(buttonClicked(_:)))
+        contextsButton.layer?.backgroundColor = NSColor.clear.cgColor
+        contextsButton.isBordered = false
+        contextsButton.contentTintColor = .white
         
-        let button = NSButton(title: "Contexts", target: self, action: #selector(buttonClicked(_:)))
-        button.image = NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")
-        button.imagePosition = .imageLeading
+        let historyButton = NSButton(title: "History", image: NSImage(systemSymbolName: "clock", accessibilityDescription: "History")!, target: self, action: #selector(buttonClicked(_:)))
+        let archiveButton = NSButton(title: "Archive", image: NSImage(systemSymbolName: "archivebox", accessibilityDescription: "Archive")!, target: self, action: #selector(buttonClicked(_:)))
         
-        let stack = NSStackView(views: [label, button])
-        stack.orientation = .vertical
-        stack.alignment = .leading
-        stack.spacing = 8
-        stack.translatesAutoresizingMaskIntoConstraints = false
+        let buttonsStack = NSStackView(views: [contextsButton, historyButton, archiveButton])
+        buttonsStack.orientation = .vertical
+        buttonsStack.alignment = .leading
+        buttonsStack.spacing = 8
         
-         v.addSubview(stack)
+        let workspaceStack = NSStackView(views: [workspaceLabel, buttonsStack])
+        workspaceStack.orientation = .vertical
+        workspaceStack.spacing = 16
+        workspaceStack.alignment = .leading
+        workspaceStack.translatesAutoresizingMaskIntoConstraints = false
+        v.addSubview(workspaceStack)
         
         let safe = v.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
