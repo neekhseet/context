@@ -72,6 +72,35 @@ class SidebarViewController: NSViewController {
             workspaceStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 10),
             workspaceStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20)
         ])
+//        let label = NSTextField(labelWithString: "WORKSPACE")
+//        
+//        let button = NSButton(title: "Contexts", target: self, action: #selector(buttonClicked(_:)))
+//        button.image = NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")
+//        button.imagePosition = .imageLeading
+//        
+//        let secondButton = NSButton(title: "Something else", target: self, action: #selector(buttonClicked(_:)))
+//        
+//        let stack = NSStackView(views: [label, button])
+//        stack.orientation = .vertical
+//        stack.alignment = .leading
+//        stack.spacing = 8
+//        stack.translatesAutoresizingMaskIntoConstraints = false
+//        
+//        let secondStack = NSStackView(views: [secondButton])
+//        secondStack.orientation = .vertical
+//        secondStack.alignment = .leading
+//        secondStack.translatesAutoresizingMaskIntoConstraints = false
+//        
+//        v.addSubview(stack)
+//        v.addSubview(secondStack)
+//        
+//
+//        NSLayoutConstraint.activate([
+//            stack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 12),
+//            stack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 12),
+//            secondStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 12),
+//            secondStack.topAnchor.constraint(equalTo: stack.bottomAnchor, constant: 12)
+//        ])
         self.view = v
     }
 }
