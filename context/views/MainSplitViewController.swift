@@ -110,16 +110,29 @@ class SidebarViewController: NSViewController
     {
         let v = NSView()
         let safe = v.safeAreaLayoutGuide
-//        createWorkspace(parent: v, safe: safe)
-//        createAreas(parent: v, safe: safe)
-        let sidebarStack = createSidebarStackView(with: [createWorkspace(), createAreas()], spacing: 24)
+        
+        let sidebarSectionsStack = createSidebarStackView(with: [createWorkspace(), createAreas()], spacing: 24)
+        sidebarSectionsStack.setHuggingPriority(.required, for: .vertical)
+        
+        let spacer = NSView()
+        spacer.setContentHuggingPriority(.init(1), for: .vertical)
+        
+        let settingsButton = createSidebarButton(title: "Settings", image: "gear", action: #selector(buttonClicked(_:)))
+
+        let sidebarStack = NSStackView(views: [sidebarSectionsStack, spacer, settingsButton])
+        sidebarStack.orientation = .vertical
+        sidebarStack.alignment = .leading
+        sidebarStack.spacing = 0
+        sidebarStack.setHuggingPriority(.init(1), for: .vertical)
         sidebarStack.translatesAutoresizingMaskIntoConstraints = false
         
         v.addSubview(sidebarStack)
         
         NSLayoutConstraint.activate([
             sidebarStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20),
-            sidebarStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16)
+            sidebarStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            sidebarStack.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            sidebarStack.bottomAnchor.constraint(equalTo: safe.bottomAnchor, constant: -20),
         ])
         
         
