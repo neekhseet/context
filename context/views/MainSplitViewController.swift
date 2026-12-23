@@ -42,10 +42,9 @@ class SidebarViewController: NSViewController {
     @objc func buttonClicked(_ sender: NSButton) {
         print("Нажали кнопку: \(sender.title)")
     }
-
-    override func loadView() {
-        let v = NSView()
-        // note workspace section is here
+    
+    func createWorkspace(v: inout NSView, safe: NSLayoutGuide)
+    {
         let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
         let contextsButton = NSButton(title: "Contexts", image: NSImage(systemSymbolName: "folder", accessibilityDescription: "Contexts")!, target: self, action: #selector(buttonClicked(_:)))
         contextsButton.layer?.backgroundColor = NSColor.clear.cgColor
@@ -67,11 +66,18 @@ class SidebarViewController: NSViewController {
         workspaceStack.translatesAutoresizingMaskIntoConstraints = false
         v.addSubview(workspaceStack)
         
-        let safe = v.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
             workspaceStack.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 10),
             workspaceStack.topAnchor.constraint(equalTo: safe.topAnchor, constant: 20)
         ])
+    }
+
+    override func loadView() {
+        var v = NSView()
+        // note workspace section is here
+        let safe = v.safeAreaLayoutGuide
+        createWorkspace(v: &v, safe: safe)
+        
 //        let label = NSTextField(labelWithString: "WORKSPACE")
 //        
 //        let button = NSButton(title: "Contexts", target: self, action: #selector(buttonClicked(_:)))
