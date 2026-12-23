@@ -97,7 +97,10 @@ class SidebarViewController: NSViewController
         let eduButton = createSidebarButton(title: "Education", image: "folder", action: #selector(buttonClicked(_:)))
         let persButton = createSidebarButton(title: "Personal", image: "folder", action: #selector(buttonClicked(_:)))
         
-        let buttonsStack = createSidebarStackView(with: [devButton, eduButton, persButton], spacing: 8)
+        let addMoreButton = NSButton(title: "Add more", image: NSImage(systemSymbolName: "plus", accessibilityDescription: "Add more")!, target: self, action: #selector(buttonClicked(_:)))
+        addMoreButton.bezelStyle = .badge
+        
+        let buttonsStack = createSidebarStackView(with: [devButton, eduButton, persButton, addMoreButton], spacing: 8)
         let areasStack = createSidebarStackView(with: [areasLabel, buttonsStack], spacing: 16)
         
         return areasStack
