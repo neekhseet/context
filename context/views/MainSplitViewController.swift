@@ -7,7 +7,10 @@
 
 import AppKit
 
-class MainSplitViewController: NSSplitViewController {
+class MainSplitViewController: NSSplitViewController, SidebarDelegate {
+    func didSelectSection(_ section: SidebarSection) {
+        contentVC.showSection(section: section)
+    }
     
     private let sidebarVC = SidebarViewController()
     private let contentVC = ContentViewController()
@@ -15,7 +18,8 @@ class MainSplitViewController: NSSplitViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        sidebarVC.delegate = self
+        
         splitView.isVertical = true
         splitView.dividerStyle = .thin
 
