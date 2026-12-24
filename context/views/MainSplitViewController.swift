@@ -46,7 +46,9 @@ class SidebarViewController: NSViewController
 {
     @objc func buttonClicked(_ sender: NSButton)
     {
-        print("Нажали кнопку: \(sender.title)")
+        guard let section = SidebarSection(rawValue: sender.tag)
+        else { return }
+        delegate?.didSelectSection(section)
     }
     
     private func createSidebarButton(title: String, image: String?, action: Selector?) -> NSButton
@@ -84,9 +86,11 @@ class SidebarViewController: NSViewController
     {
         let workspaceLabel = NSTextField(labelWithString: "WORKSPACE")
         let contextsButton = createSidebarButton(title: "Contexts", image: "folder", action: #selector(buttonClicked(_:)))
+        contextsButton.tag = SidebarSection.contexts.rawValue
         let historyButton = createSidebarButton(title: "History", image: "clock", action: #selector(buttonClicked(_:)))
+        historyButton.tag = SidebarSection.history.rawValue
         let archiveButton = createSidebarButton(title: "Archive", image:  "archivebox",  action: #selector(buttonClicked(_:)))
-        
+        archiveButton.tag = SidebarSection.archive.rawValue
         let buttonsStack = createSidebarStackView(with: [contextsButton, historyButton, archiveButton], spacing: 8)
         let workspaceStack = createSidebarStackView(with: [workspaceLabel, buttonsStack], spacing: 16)
         
