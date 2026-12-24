@@ -185,15 +185,12 @@ class ContentViewController: NSViewController
     }
     override func loadView()
     {
-        let v = NSView()
-        
-        label.translatesAutoresizingMaskIntoConstraints = false
-        v.addSubview(label)
-        NSLayoutConstraint.activate([
-            label.centerXAnchor.constraint(equalTo: v.centerXAnchor),
-            label.centerYAnchor.constraint(equalTo: v.centerYAnchor),
-        ])
-        self.view = v
+        self.view = NSView()
+    }
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        switchContentView(to: label)
     }
 }
 
