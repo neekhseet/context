@@ -168,14 +168,18 @@ class ContentViewController: NSViewController
     let label = NSTextField(labelWithString: "Contexts")
     func showSection(section: SidebarSection)
     {
+        let alabel = NSTextField(labelWithString: "Contexts")
+        let blabel = NSTextField(labelWithString: "History")
+        let clabel = NSTextField(labelWithString: "Archive")
+        
         switch(section)
         {
         case .archive:
-            label.stringValue = "Archive"
+            switchContentView(to: alabel)
         case .contexts:
-            label.stringValue = "Contexts"
+            switchContentView(to: blabel)
         case .history:
-            label.stringValue = "History"
+            switchContentView(to: clabel)
         }
         
     }
