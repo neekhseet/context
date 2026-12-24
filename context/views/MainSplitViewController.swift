@@ -152,10 +152,24 @@ class SidebarViewController: NSViewController
 
 class ContentViewController: NSViewController
 {
+    private let label = NSTextField(labelWithString: "Contexts")
+    func showSection(section: SidebarSection)
+    {
+        switch(section)
+        {
+        case .archive:
+            label.stringValue = "Archive"
+        case .contexts:
+            label.stringValue = "Contexts"
+        case .history:
+            label.stringValue = "History"
+        }
+        
+    }
     override func loadView()
     {
         let v = NSView()
-        let label = NSTextField(labelWithString: "Content")
+        
         label.translatesAutoresizingMaskIntoConstraints = false
         v.addSubview(label)
         NSLayoutConstraint.activate([
