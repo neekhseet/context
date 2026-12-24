@@ -159,3 +159,12 @@ class ContentViewController: NSViewController
         self.view = v
     }
 }
+
+enum SidebarSection: Int {
+    case contexts, history, archive
+}
+
+
+protocol SidebarDelegate: AnyObject {
+    func didSelectSection(_ section: SidebarSection)
+}
