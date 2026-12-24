@@ -51,6 +51,8 @@ class SidebarViewController: NSViewController
         delegate?.didSelectSection(section)
     }
     
+    weak var delegate: SidebarDelegate?
+    
     private func createSidebarButton(title: String, image: String?, action: Selector?) -> NSButton
     {
         let button = NSButton()
