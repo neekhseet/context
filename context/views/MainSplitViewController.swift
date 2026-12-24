@@ -152,7 +152,20 @@ class SidebarViewController: NSViewController
 
 class ContentViewController: NSViewController
 {
-    private let label = NSTextField(labelWithString: "Contexts")
+    private func switchContentView(to newView: NSView) {
+        view.subviews.forEach { $0.removeFromSuperview() }
+        
+        newView.translatesAutoresizingMaskIntoConstraints = false
+        view.addSubview(newView)
+        
+        NSLayoutConstraint.activate([
+            newView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            newView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            newView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+            newView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
+        ])
+    }
+    let label = NSTextField(labelWithString: "Contexts")
     func showSection(section: SidebarSection)
     {
         switch(section)
