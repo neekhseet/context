@@ -10,34 +10,52 @@ import AppKit
 
 class ContentViewController: NSViewController
 {
-    private func switchContentView(to newView: NSView) {
-        view.subviews.forEach { $0.removeFromSuperview() }
+    private func switchContentView(to newController: NSViewController) {
         
-        newView.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(newView)
-        
-        NSLayoutConstraint.activate([
-            newView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            newView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
-            newView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
-            newView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
-        ])
+        for child in children {
+              child.view.removeFromSuperview()
+              child.removeFromParent()
+          }
+
+          addChild(newController)
+
+          let newView = newController.view
+          newView.translatesAutoresizingMaskIntoConstraints = false
+          view.addSubview(newView)
+        let safe = view.safeAreaLayoutGuide
+          NSLayoutConstraint.activate([
+              newView.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+              newView.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+              newView.topAnchor.constraint(equalTo: safe.topAnchor, constant: 40)
+          ])
+        //
+        //        children.forEach { removeChild(at: $0.) }
+        //        addChild(newView)
+        //
+        //        newView.translatesAutoresizingMaskIntoConstraints = false
+        //        view.addSubview(newView)
+        //
+        //        NSLayoutConstraint.activate([
+        //            newView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+        //            newView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+        //            newView.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor),
+        //            newView.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor)
+        //        ])
     }
+    
+    
+    
     let label = NSTextField(labelWithString: "Contexts")
     func showSection(section: SidebarSection)
     {
-        let alabel = NSTextField(labelWithString: "Contexts")
-        let blabel = NSTextField(labelWithString: "History")
-        let clabel = NSTextField(labelWithString: "Archive")
-        
         switch(section)
         {
         case .archive:
-            switchContentView(to: alabel)
+            switchContentView(to: ContextViewController())
         case .contexts:
-            switchContentView(to: blabel)
+            switchContentView(to: ContextViewController())
         case .history:
-            switchContentView(to: clabel)
+            switchContentView(to: ContextViewController())
         }
         
     }
@@ -48,7 +66,7 @@ class ContentViewController: NSViewController
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        switchContentView(to: label)
+        switchContentView(to: ContextViewController())
     }
 }
 
